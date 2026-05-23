@@ -1,61 +1,73 @@
 # TamaClaude
 
-A Windows desktop pet that lives on your screen and mirrors your Claude Code usage habits.
+สัตว์เลี้ยง pixel-art บน Windows ที่ใช้ชีวิตบนหน้าจอและแสดงสรุปการใช้งาน [Claude Code](https://claude.ai/code) ของคุณแบบ real-time
 
-A pixel-art orange creature walks back and forth across the bottom of your screen. Click it to open a panel showing its needs and your recent Claude API usage.
-
----
-
-**สัตว์เลี้ยง desktop สำหรับ Windows** ที่สะท้อนพฤติกรรมการใช้ Claude Code
-
-ตัวละคร pixel-art สีส้มเดินไปมาที่ขอบล่างหน้าจอ คลิกเพื่อเปิด panel ดูสถานะและสรุปการใช้งาน Claude API
-
-![TamaClaude panel with State and Usage tabs]
+> A Windows desktop pet that lives on your screen and shows your Claude Code usage in real-time.
 
 ---
 
-## Features / ฟีเจอร์
+## มันคืออะไร / What is it?
 
-**Desktop pet**
-- Pixel sprite walks across the bottom of the screen
-- Transparent, always-on-top window with no taskbar entry
-- Drag to reposition with middle mouse button
+ตัวละครสีส้มตัวเล็กเดินไปมาที่ขอบล่างหน้าจอตลอดเวลา คลิกที่ตัวละครเพื่อเปิด panel ดูสถานะและค่าใช้จ่าย Claude API 7 วันล่าสุด
 
-**Pet needs — State tab / สถานะสัตว์เลี้ยง**
-- Hunger, Happiness, Energy ค่อยๆ ลดลงตามเวลา
-- Feed: ลด Hunger, เพิ่ม Happiness
-- Play: เพิ่ม Happiness, ลด Energy, เพิ่ม Hunger
-- Wake: ยกเลิก sleep mode
-- State บันทึกลง `~/.tamaclaude/state.json` ระหว่าง session
+A small orange creature walks along the bottom of your screen. Click it to open a panel with pet stats and your last 7 days of Claude API usage.
 
-**Claude usage — Usage tab / การใช้งาน Claude**
-- อ่านจาก `~/.claude/projects/**/*.jsonl` โดยตรง ไม่ต้องใช้ Admin API
-- แสดง messages, input/output tokens, cache reads, ค่าใช้จ่ายโดยประมาณ 7 วันล่าสุด
-- รองรับ Opus, Sonnet, Haiku
+<!-- screenshots: add images to screenshots/ folder and uncomment
+![Sprite](screenshots/sprite.png)
+![Tooltip](screenshots/tooltip.png)
+![Panel](screenshots/panel.png)
+-->
 
-**Controls / การควบคุม**
-- Left-click sprite — เปิด/ปิด panel
-- Middle-drag sprite — ย้ายตำแหน่ง
-- Gear icon — ปิด panel
-- System tray icon — Quit
-- Ctrl+Q บน sprite — Quit
+---
 
-## Requirements
+## ติดตั้งและรัน / Installation
 
-- Windows 10/11
-- Python 3.10+
-- Claude Code (สำหรับ usage parsing)
-
-## Run
+**ต้องมี:** Windows 10/11, Python 3.10+, [Claude Code](https://claude.ai/code)
 
 ```bat
+git clone https://github.com/khunpoyzian/tamaclaude.git
+cd tamaclaude
 run.bat
 ```
 
-สร้าง `.venv`, ติดตั้ง deps (`Pillow`, `pystray`), รันด้วย `pythonw` (ไม่มีหน้าต่าง console)
+`run.bat` จะสร้าง virtual environment, ติดตั้ง dependencies, และรันโปรแกรมโดยอัตโนมัติ (ไม่มีหน้าต่าง console)
 
-## Stack
+> `run.bat` creates a virtual environment, installs dependencies, and launches the app automatically — no console window.
 
-- Python + tkinter (transparent Toplevel, color-key `#010203`)
-- Pillow — procedural pixel-art sprites, no PNG assets
-- pystray — system tray icon (optional; graceful fallback if missing)
+---
+
+## ใช้งาน / Usage
+
+| การกระทำ | ผล |
+|---|---|
+| คลิกซ้ายที่ตัวละคร | เปิด/ปิด panel |
+| กด middle mouse แล้วลาก | ย้ายตำแหน่งตัวละคร |
+| System tray icon | Quit |
+| Ctrl+Q | Quit |
+
+### State tab — สถานะสัตว์เลี้ยง
+
+Hunger, Happiness, Energy ค่อยๆ ลดลงตามเวลาจริง สามารถดูแลได้ผ่าน Actions:
+
+- **Feed** — ลด Hunger, เพิ่ม Happiness
+- **Play** — เพิ่ม Happiness, ลด Energy
+- **Sleep** — เข้าสู่ sleep mode (Energy ฟื้นตัวเร็วขึ้น)
+
+สถานะบันทึกอัตโนมัติลง `C:\Users\{ชื่อ}\.tamaclaude\state.json`
+
+### Usage tab — สรุปการใช้งาน Claude
+
+อ่านข้อมูลจาก Claude Code logs บนเครื่องโดยตรง ไม่ต้องใช้ API key พิเศษ แสดง:
+
+- จำนวน messages
+- Input / Output tokens
+- Cache read tokens
+- ค่าใช้จ่ายโดยประมาณ (USD) — รองรับ Opus, Sonnet, Haiku
+
+---
+
+## Stack (สำหรับนักพัฒนา)
+
+- **Python + tkinter** — transparent always-on-top window
+- **Pillow** — สร้าง pixel-art sprite แบบ procedural (ไม่มีไฟล์รูปภาพ)
+- **pystray** — system tray icon (optional)

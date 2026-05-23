@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+~/.tamaclaude/
+
+# Electron experiment (incomplete)
+node_modules/
+package.json
+package-lock.json
+main.electron.js
+index.electron.html
+launch.vbs
